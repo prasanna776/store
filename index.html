@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeCart — Premium Products, Unbeatable Prices</title>
+  <meta name="description" content="Discover handpicked premium products with unbeatable prices and exclusive deals at LuxeCart." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0a;
+      --fg: #ede8dc;
+      --card: #141414;
+      --card-fg: #ede8dc;
+      --primary: #c9a338;
+      --primary-fg: #0a0a0a;
+      --secondary: #242424;
+      --secondary-fg: #d4cfc3;
+      --muted: #1f1f1f;
+      --muted-fg: #8c8c8c;
+      --border: #2e2e2e;
+      --gold-gradient: linear-gradient(135deg, #c9a338, #b37a1a);
+      --card-shadow: 0 8px 32px rgba(201,163,56,0.15);
+      --radius: 0.5rem;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'DM Sans', sans-serif;
+    }
+
+    body { background: var(--bg); color: var(--fg); font-family: var(--font-body); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; font-family: var(--font-body); }
+    img { display: block; max-width: 100%; }
+
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Gold gradient text */
+    .gold-text {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── NAVBAR ─── */
+    .navbar {
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+    }
+    .navbar .container {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .navbar-brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+    .navbar-links { display: flex; gap: 2rem; }
+    .navbar-links a { font-size: 0.875rem; color: var(--muted-fg); transition: color 0.2s; }
+    .navbar-links a:hover { color: var(--primary); }
+    .navbar-icons { display: flex; gap: 1rem; align-items: center; }
+    .navbar-icons svg { width: 20px; height: 20px; color: var(--muted-fg); transition: color 0.2s; cursor: pointer; }
+    .navbar-icons svg:hover { color: var(--primary); }
+    .menu-btn { display: none; background: none; }
+    .mobile-menu { display: none; border-top: 1px solid var(--border); background: var(--bg); padding: 0 1rem 1rem; }
+    .mobile-menu a { display: block; padding: 0.75rem 0; font-size: 0.875rem; color: var(--muted-fg); }
+    .mobile-menu a:hover { color: var(--primary); }
+
+    @media (max-width: 767px) {
+      .navbar-links { display: none; }
+      .menu-btn { display: block; }
+      .mobile-menu.open { display: block; }
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative; overflow: hidden;
+      background: var(--secondary); padding: 4rem 0; text-align: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0; opacity: 0.10;
+      background: radial-gradient(circle at 20% 50%, #c9a338 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, #b37a1a 0%, transparent 40%);
+    }
+    .hero-inner { position: relative; }
+    .hero-tag { font-size: 0.875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--primary); margin-bottom: 0.75rem; }
+    .hero h2 { font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; margin-bottom: 1rem; }
+    .hero p { color: var(--muted-fg); font-size: 1.125rem; max-width: 640px; margin: 0 auto 2rem; font-weight: 300; }
+    .hero-cta {
+      display: inline-block; background: var(--gold-gradient);
+      color: var(--primary-fg); font-weight: 600;
+      padding: 0.75rem 2rem; border-radius: var(--radius);
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.9; }
+
+    @media (max-width: 767px) {
+      .hero { padding: 3rem 0; }
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products-section { padding: 3rem 0 4rem; }
+    .products-section h2 { font-family: var(--font-display); font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 2rem; }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 1023px) { .products-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 767px)  { .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1rem; } }
+    @media (max-width: 539px)  { .products-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; } }
+
+    /* ─── CARD ─── */
+    .card {
+      border-radius: var(--radius); border: 1px solid var(--border);
+      background: var(--card); overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: var(--card-shadow); }
+    .card-img {
+      position: relative; aspect-ratio: 1; overflow: hidden; background: var(--secondary);
+    }
+    .card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .card:hover .card-img img { transform: scale(1.1); }
+    .card-badge {
+      position: absolute; top: 0.75rem; left: 0.75rem;
+      background: var(--primary); color: var(--primary-fg);
+      font-size: 0.75rem; font-weight: 700;
+      padding: 0.15rem 0.5rem; border-radius: 0.375rem;
+    }
+    .card-body { padding: 1rem; }
+    .card-cat { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted-fg); margin-bottom: 0.25rem; }
+    .card-name { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--card-fg); margin-bottom: 0.25rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-desc { font-size: 0.75rem; color: var(--muted-fg); margin-bottom: 0.5rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .stars { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 0.5rem; }
+    .stars svg { width: 14px; height: 14px; }
+    .stars .filled { color: var(--primary); fill: var(--primary); }
+    .stars .empty { color: rgba(140,140,140,0.3); }
+    .stars span { font-size: 0.75rem; color: var(--muted-fg); }
+    .card-prices { margin-bottom: 0.75rem; }
+    .card-price { font-size: 1.1rem; font-weight: 700; }
+    .card-original { font-size: 0.85rem; color: var(--muted-fg); text-decoration: line-through; margin-left: 0.5rem; }
+    .order-btn {
+      width: 100%; background: var(--gold-gradient);
+      color: var(--primary-fg); font-weight: 600;
+      padding: 0.5rem; border-radius: 0.375rem; font-size: 0.875rem;
+      transition: opacity 0.2s;
+    }
+    .order-btn:hover { opacity: 0.9; }
+
+    /* ─── FOOTER ─── */
+    .footer { border-top: 1px solid var(--border); background: var(--secondary); padding: 2.5rem 0; text-align: center; }
+    .footer h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .footer p { font-size: 0.875rem; color: var(--muted-fg); }
+    .footer .copy { font-size: 0.75rem; margin-top: 0.5rem; }
+
+    /* ─── MODAL ─── */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; z-index: 100;
+      background: rgba(10,10,10,0.8); backdrop-filter: blur(4px);
+      align-items: center; justify-content: center; padding: 1rem;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      position: relative; width: 100%; max-width: 440px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+      animation: fadeUp 0.3s ease;
+    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .modal-close {
+      position: absolute; top: 1rem; right: 1rem;
+      background: none; color: var(--muted-fg);
+    }
+    .modal-close:hover { color: var(--fg); }
+    .modal h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .modal .modal-price { color: var(--primary); font-weight: 600; margin-bottom: 1.25rem; }
+    .modal label { display: block; font-size: 0.85rem; color: var(--muted-fg); margin-bottom: 0.25rem; }
+    .modal input, .modal textarea {
+      width: 100%; border: 1px solid var(--border); background: var(--secondary);
+      color: var(--fg); padding: 0.5rem 0.75rem; border-radius: 0.375rem;
+      font-size: 0.875rem; font-family: var(--font-body);
+      margin-bottom: 1rem; outline: none;
+    }
+    .modal input:focus, .modal textarea:focus { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(201,163,56,0.25); }
+    .modal textarea { resize: none; }
+    .modal .submit-btn {
+      width: 100%; background: var(--gold-gradient);
+      color: var(--primary-fg); font-weight: 600;
+      padding: 0.625rem; border-radius: var(--radius); font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    .modal .submit-btn:hover { opacity: 0.9; }
+    .modal .submit-btn:disabled { opacity: 0.5; }
+    .success-msg { text-align: center; padding: 2rem 0; }
+    .success-msg .icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .success-msg h3 { margin-bottom: 0.5rem; }
+    .success-msg p { color: var(--muted-fg); font-size: 0.875rem; }
+    .success-msg .close-btn {
+      margin-top: 1.5rem; background: var(--gold-gradient);
+      color: var(--primary-fg); font-weight: 600;
+      padding: 0.5rem 1.5rem; border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container">
+    <a href="#" class="navbar-brand gold-text">LuxeCart</a>
+    <div class="navbar-links">
+      <a href="#">Home</a><a href="#products">Shop</a><a href="#">Categories</a><a href="#">Deals</a>
+    </div>
+    <div class="navbar-icons">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+      <button class="menu-btn" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div id="mobileMenu" class="mobile-menu">
+    <a href="#">Home</a><a href="#products">Shop</a><a href="#">Categories</a><a href="#">Deals</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-inner">
+    <p class="hero-tag">Premium Collection</p>
+    <h2>Luxury at Your <span class="gold-text">Fingertips</span></h2>
+    <p>Discover handpicked premium products with unbeatable prices and exclusive deals.</p>
+    <a href="#products" class="hero-cta">Shop Now</a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="container">
+    <h2>Featured <span class="gold-text">Products</span></h2>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <h3 class="gold-text">LuxeCart</h3>
+    <p>Premium products, unbeatable prices.</p>
+    <p class="copy">© 2026 LuxeCart. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const products = [
+  { id:1, name:"Premium Wireless Earbuds", price:2999, originalPrice:5999, image:"1.jpg", category:"Electronics", rating:4.5, reviews:1234, description:"Active noise cancellation, 36H battery, premium sound quality." },
+  { id:2, name:"Designer Leather Handbag", price:45999, originalPrice:62000, image:"2.jpg", category:"Fashion", rating:4.8, reviews:892, description:"Genuine leather, gold-tone hardware, iconic design." },
+  { id:3, name:"De Woud Eau de Toilette", price:3499, originalPrice:5500, image:"3.jpg", category:"Perfume", rating:4.3, reviews:567, description:"Woody aromatic fragrance, long-lasting, 100ml." },
+  { id:4, name:"Royal Oak Chronograph Watch", price:189999, originalPrice:245000, image:"4.jpg", category:"Watches", rating:4.9, reviews:345, description:"Swiss automatic movement, stainless steel, sapphire crystal." },
+  { id:5, name:"Old Money Eau de Parfum", price:4299, originalPrice:6500, image:"5.jpg", category:"Perfume", rating:4.6, reviews:789, description:"Arabian Aroma, rich amber notes, 50ml luxury bottle." },
+  { id:6, name:"Aviator Gold Sunglasses", price:8999, originalPrice:14000, image:"6.jpg", category:"Accessories", rating:4.4, reviews:456, description:"Gold frame, UV400 protection, polarized lenses." },
+  { id:7, name:"Premium Leather Sneakers", price:6999, originalPrice:11000, image:"7.jpg", category:"Footwear", rating:4.5, reviews:678, description:"Genuine leather, gold accents, cushioned sole." },
+  { id:8, name:"Classic Leather Wallet", price:2499, originalPrice:4000, image:"8.jpg", category:"Accessories", rating:4.2, reviews:934, description:"Slim bifold design, RFID blocking, genuine leather." },
+  { id:9, name:"Gold Buckle Leather Belt", price:3299, originalPrice:5500, image:"9.jpg", category:"Accessories", rating:4.6, reviews:412, description:"Premium leather, gold buckle, adjustable fit." },
+  { id:10, name:"Cuban Gold Chain Bracelet", price:12999, originalPrice:18000, image:"10.jpg", category:"Jewelry", rating:4.7, reviews:289, description:"18K gold plated, Cuban link, hypoallergenic." }
+];
+
+function starsHTML(rating, reviews) {
+  let s = '';
+  for (let i = 0; i < 5; i++) {
+    s += i < Math.floor(rating)
+      ? '<svg class="filled" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+      : '<svg class="empty" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+  }
+  s += `<span>(${reviews.toLocaleString()})</span>`;
+  return s;
+}
+
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map(p => {
+    const discount = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+    return `
+      <div class="card">
+        <div class="card-img">
+          <img src="${p.image}" alt="${p.name}" loading="lazy" />
+          <span class="card-badge">${discount}% OFF</span>
+        </div>
+        <div class="card-body">
+          <p class="card-cat">${p.category}</p>
+          <h3 class="card-name">${p.name}</h3>
+          <p class="card-desc">${p.description}</p>
+          <div class="stars">${starsHTML(p.rating, p.reviews)}</div>
+          <div class="card-prices">
+            <span class="card-price">₹${p.price.toLocaleString()}</span>
+            <span class="card-original">₹${p.originalPrice.toLocaleString()}</span>
+          </div>
+          <button class="order-btn" onclick="openModal(${p.id})">Order Now</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+let currentProduct = null;
+
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  const mc = document.getElementById('modalContent');
+  mc.innerHTML = `
+    <h3>Order ${currentProduct.name}</h3>
+    <p class="modal-price">₹${currentProduct.price.toLocaleString()}</p>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <label>Full Name</label>
+      <input type="text" name="name" required placeholder="John Doe" />
+      <label>Phone Number</label>
+      <input type="tel" name="phone" required placeholder="+91 98765 43210" />
+      <label>Email Address</label>
+      <input type="email" name="email" required placeholder="john@example.com" />
+      <label>Home Address</label>
+      <textarea name="address" rows="3" required placeholder="Your full address"></textarea>
+      <button type="submit" class="submit-btn" id="submitBtn">Place Order</button>
+    </form>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  currentProduct = null;
+}
+
+async function submitOrder(e) {
+  e.preventDefault();
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+
+  const fd = new FormData(e.target);
+  fd.append('_subject', 'New Order: ' + currentProduct.name);
+  fd.append('product', currentProduct.name + ' - ₹' + currentProduct.price.toLocaleString());
+
+  try {
+    await fetch('https://formsubmit.co/ajax/rolexbabu85@gmail.com', {
+      method: 'POST',
+      body: fd
+    });
+
+    // 🔊 PLAY SOUND HERE
+    document.getElementById("successSound").play();
+
+    document.getElementById('modalContent').innerHTML = `
+      <div class="success-msg">
+        <div class="icon">✅</div>
+        <h3>Order Placed!</h3>
+        <p>Your order for <span style="color:var(--primary)">${currentProduct.name}</span> has been submitted. We'll contact you soon.</p>
+        <button class="close-btn" onclick="closeModal()">Close</button>
+      </div>`;
+      
+  } catch {
+    alert('Failed to submit. Please try again.');
+    btn.disabled = false;
+    btn.textContent = 'Place Order';
+  }
+}
+
+renderProducts();
+</script>
+<audio id="successSound">
+  <source src="success-sound.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>
